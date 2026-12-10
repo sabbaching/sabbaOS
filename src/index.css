@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cocoa: #3B2314;
+  --color-tangerine: #FF8A3D;
+  --color-lemon: #FFD15C;
+  --color-bubblegum: #FF7EB6;
+  --color-peach: #FFE5D4;
+  --color-cream-top: #FFFDF5;
+  --color-cream-bottom: #FFF3D6;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    color: #3B2314;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    /* Cute orange and pink retro pixel arrow cursor */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect x='1' y='1' width='1' height='10' fill='%233B2314'/%3E%3Crect x='2' y='2' width='1' height='8' fill='%23FF8A3D'/%3E%3Crect x='3' y='3' width='1' height='6' fill='%23FF8A3D'/%3E%3Crect x='4' y='4' width='1' height='4' fill='%23FF7EB6'/%3E%3Crect x='5' y='5' width='1' height='3' fill='%23FF7EB6'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%23FFD15C'/%3E%3Crect x='7' y='7' width='2' height='1' fill='%233B2314'/%3E%3Crect x='2' y='1' width='1' height='1' fill='%233B2314'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%233B2314'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%233B2314'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%233B2314'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%233B2314'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%233B2314'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%233B2314'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%233B2314'/%3E%3Crect x='4' y='8' width='2' height='1' fill='%233B2314'/%3E%3Crect x='5' y='9' width='1' height='2' fill='%233B2314'/%3E%3Crect x='6' y='10' width='1' height='2' fill='%233B2314'/%3E%3Crect x='6' y='8' width='1' height='2' fill='%23FF7EB6'/%3E%3Crect x='7' y='8' width='1' height='3' fill='%233B2314'/%3E%3Crect x='2' y='3' width='1' height='2' fill='%23FFFDF5'/%3E%3C/svg%3E") 2 2, auto;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    /* Pink-forward pixel arrow pointer on interactive elements */
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Crect x='1' y='1' width='1' height='10' fill='%233B2314'/%3E%3Crect x='2' y='2' width='1' height='8' fill='%23FF7EB6'/%3E%3Crect x='3' y='3' width='1' height='6' fill='%23FF7EB6'/%3E%3Crect x='4' y='4' width='1' height='4' fill='%23FF8A3D'/%3E%3Crect x='5' y='5' width='1' height='3' fill='%23FF8A3D'/%3E%3Crect x='6' y='6' width='1' height='2' fill='%23FFD15C'/%3E%3Crect x='7' y='7' width='2' height='1' fill='%233B2314'/%3E%3Crect x='2' y='1' width='1' height='1' fill='%233B2314'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%233B2314'/%3E%3Crect x='4' y='3' width='1' height='1' fill='%233B2314'/%3E%3Crect x='5' y='4' width='1' height='1' fill='%233B2314'/%3E%3Crect x='6' y='5' width='1' height='1' fill='%233B2314'/%3E%3Crect x='7' y='6' width='1' height='1' fill='%233B2314'/%3E%3Crect x='2' y='10' width='1' height='1' fill='%233B2314'/%3E%3Crect x='3' y='9' width='1' height='1' fill='%233B2314'/%3E%3Crect x='4' y='8' width='2' height='1' fill='%233B2314'/%3E%3Crect x='5' y='9' width='1' height='2' fill='%233B2314'/%3E%3Crect x='6' y='10' width='1' height='2' fill='%233B2314'/%3E%3Crect x='6' y='8' width='1' height='2' fill='%23FF8A3D'/%3E%3Crect x='7' y='8' width='1' height='3' fill='%233B2314'/%3E%3Crect x='2' y='3' width='1' height='2' fill='%23FFFDF5'/%3E%3C/svg%3E") 2 2, pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #3B2314;
+    outline-offset: 2px;
+  }
+}
+
+/* Warm sunny orange-aquarium gradient wallpaper with gentle dot grid */
+.y2k-wallpaper {
+  background-color: #FFF5DC;
+  background-image:
+    radial-gradient(rgba(255, 138, 61, 0.24) 1.25px, transparent 1.25px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.52) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.52) 1px, transparent 1px),
+    linear-gradient(180deg, #FFFDF5 0%, #FFF4D4 48%, #FFE7BF 82%, #FFD9AC 100%);
+  background-size: 28px 28px, 56px 56px, 56px 56px, 100% 100%;
+  background-position: 14px 14px, 0 0, 0 0, 0 0;
+}
+
+@keyframes y2k-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.1) rotate(12deg);
+  }
+}
+
+@keyframes y2k-aura-drift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0px) scale(1.06);
+    opacity: 0.78;
+  }
+}
+
+@keyframes y2k-jelly-swim {
+  0% {
+    transform: translate3d(0px, 0px, 0px) rotate(-4deg);
+  }
+  25% {
+    transform: translate3d(38px, -22px, 0px) rotate(3deg);
+  }
+  50% {
+    transform: translate3d(82px, -6px, 0px) rotate(-2deg);
+  }
+  75% {
+    transform: translate3d(36px, 16px, 0px) rotate(4deg);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0px) rotate(-4deg);
+  }
+}
+
+@keyframes y2k-jelly-pulse {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+  50% {
+    transform: scaleX(0.92) scaleY(1.08);
+  }
+}
+
+/* Smooth aquarium sea creature swim paths */
+@keyframes aqua-swim-right {
+  0% {
+    transform: translate3d(-120px, 0px, 0px);
+  }
+  25% {
+    transform: translate3d(25vw, -14px, 0px);
+  }
+  50% {
+    transform: translate3d(55vw, 10px, 0px);
+  }
+  75% {
+    transform: translate3d(82vw, -10px, 0px);
+  }
+  100% {
+    transform: translate3d(108vw, 4px, 0px);
+  }
+}
+
+@keyframes aqua-swim-left {
+  0% {
+    transform: translate3d(108vw, 0px, 0px);
+  }
+  30% {
+    transform: translate3d(72vw, 12px, 0px);
+  }
+  65% {
+    transform: translate3d(34vw, -12px, 0px);
+  }
+  100% {
+    transform: translate3d(-140px, 6px, 0px);
+  }
+}
+
+@keyframes aqua-bob {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0px) rotate(4deg);
+  }
+}
+
+@keyframes aqua-seaweed-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg) skewX(-2deg);
+  }
+  50% {
+    transform: rotate(5deg) skewX(2deg);
+  }
+}
+
+@keyframes aqua-bubble-rise {
+  0% {
+    transform: translate3d(0px, 0px, 0px) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(12px, -240px, 0px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.y2k-sparkle-loop {
+  animation: y2k-twinkle 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.y2k-aura-loop {
+  animation: y2k-aura-drift 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.y2k-jelly-swim {
+  animation: y2k-jelly-swim 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.y2k-jelly-pulse {
+  animation: y2k-jelly-pulse 2.6s ease-in-out infinite;
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.aqua-swim-right {
+  animation: aqua-swim-right 28s linear infinite;
+  will-change: transform;
+}
+
+.aqua-swim-left {
+  animation: aqua-swim-left 34s linear infinite;
+  will-change: transform;
+}
+
+.aqua-bob {
+  animation: aqua-bob 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aqua-seaweed {
+  animation: aqua-seaweed-sway 4.4s ease-in-out infinite;
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+.aqua-bubble {
+  animation: aqua-bubble-rise 7.5s ease-in infinite;
+  will-change: transform, opacity;
+}
+
+/* Tactile Y2K window frame and bevel styling */
+.y2k-window {
+  background-color: #FFFFFF;
+  border: 2px solid #3B2314;
+  box-shadow: 5px 5px 0px #3B2314;
+}
+
+.y2k-window-inactive {
+  background-color: #FFFFFF;
+  border: 2px solid #6E4730;
+  box-shadow: 3px 3px 0px rgba(59, 35, 20, 0.45);
+}
+
+.y2k-bevel-btn {
+  border: 2px solid #3B2314;
+  box-shadow:
+    inset 1.5px 1.5px 0px rgba(255, 255, 255, 0.85),
+    inset -1.5px -1.5px 0px rgba(59, 35, 20, 0.16),
+    2px 2px 0px #3B2314;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.y2k-bevel-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow:
+    inset 1.5px 1.5px 0px rgba(255, 255, 255, 0.9),
+    inset -1.5px -1.5px 0px rgba(59, 35, 20, 0.18),
+    3px 3px 0px #3B2314;
+}
+
+.y2k-bevel-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow:
+    inset 1.5px 1.5px 0px rgba(59, 35, 20, 0.18),
+    1px 1px 0px #3B2314;
+}
+
+/* Crisp custom scrollbars inside OS panes */
+.y2k-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.y2k-scroll::-webkit-scrollbar-track {
+  background: #FFF8E6;
+  border-left: 1.5px solid #3B2314;
+}
+
+.y2k-scroll::-webkit-scrollbar-thumb {
+  background: #FFD15C;
+  border: 1.5px solid #3B2314;
+}
+
+.y2k-scroll::-webkit-scrollbar-thumb:hover {
+  background: #FF8A3D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
